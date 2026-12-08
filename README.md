@@ -77,3 +77,5 @@ sysupgrade -F -n /tmp/istoreos-mediatek-filogic-cmcc_rax3000m-squashfs-sysupgrad
   里商店那两行去掉再跑一次，其余包不受影响。
 - 若是 `make download` 失败，重跑 workflow 即可（已带三次重试）。
 - 编译步骤带 `make -j1 V=s` 兜底，失败日志里能直接看到是哪个包。
+
+<!-- trigger 2026-12-09 01:56:18 -->
