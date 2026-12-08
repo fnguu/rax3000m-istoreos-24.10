@@ -4,12 +4,6 @@
 `mediatek/filogic` → `cmcc_rax3000m`（NAND 版）。**保持 iStoreOS 默认配置**，
 网络 / 无线 / 密码由你刷完后自己设置。
 
-## 为什么需要自己编
-
-- iStoreOS 官方只发布 x86 / rockchip / 树莓派 / armsr 机型，**没有 mt7981 路由器固件**，
-  官方 ImageBuilder 目录里也没有 mediatek。
-- 但官方源码 `istoreos-24.10` 分支里**已经包含** `cmcc_rax3000m` 设备定义，
-  所以自己编就能得到官方 iStoreOS 24.10 体系（可用软件源 + iStore 商店）。
 
 ## 产物
 
@@ -28,20 +22,6 @@
 | U 盘 / extroot | kmod-usb3、usb-storage(-uas)、ext4 / vfat / exFAT / NTFS3、block-mount、e2fsprogs、f2fs-tools、blkid |
 | 无线 | MT7981 驱动 + 固件（kmod-mt7915e、kmod-mt7981-firmware、mt7981-wo-firmware） |
 
-## 使用方式
-
-### 方式一：网页上传（不需要给我 token）
-
-1. GitHub 新建仓库（Private 也可以），例如 `rax3000m-istoreos`。
-2. 把本目录内容上传：直接上传 `istoreos-build.zip` 后解压，或逐个上传。
-   注意 `.github/workflows/build.yml` 的目录结构必须保留。
-3. **Actions** 标签 → 左侧 `Build iStoreOS 24.10 for RAX3000M` → **Run workflow**。
-4. 约 2~3 小时后在 **Releases** 下载 `*.itb`。
-
-### 方式二：由我代跑
-
-提供一个 fine-grained token（仅该仓库的 Contents + Workflows 读写），
-我创建仓库、推送、触发编译，并把固件下载到本地目录。
 
 ## 刷入
 
@@ -62,14 +42,7 @@ sysupgrade -F -n /tmp/istoreos-mediatek-filogic-cmcc_rax3000m-squashfs-sysupgrad
 - Wi-Fi 默认开启，SSID 为 `OpenWrt`（首次登录后自行改）
 - 软件源指向 `downloads.openwrt.org/releases/24.10.x`，opkg 可直接装包；商店也能正常拉插件
 
-## 配哑 AP 时注意（给你自己配的提醒）
 
-- 网桥 `br-lan` 里放 `eth0`（交换芯片 3 个千兆 LAN）和 `eth1`（2.5G PHY）；
-  从网桥出来的网线插 **LAN1/2/3**，别插 2.5G 口，两个口也别同时插（二层环路）。
-- 别用 LuCI 的「网络向导」改 lan，它会直接覆盖 `ipaddr`/`gateway` 且不做冲突检测
-  （上次管理地址丢失就是它干的），一律手写 uci 或直接改 `/etc/config/network`。
-- 哑 AP 要停 `dnsmasq`、`odhcpd`、`firewall`，并 `disable`，否则上级路由和本机会抢 DHCP。
-- 内置 overlay 只有几十 MB，装插件前建议先用 U 盘做 extroot 扩容。
 
 ## 编译失败时
 
