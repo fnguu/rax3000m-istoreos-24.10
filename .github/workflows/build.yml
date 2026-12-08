@@ -2,8 +2,6 @@ name: Build iStoreOS 24.10 for RAX3000M
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
 
 env:
   REPO_URL: https://github.com/istoreos/istoreos
